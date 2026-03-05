@@ -12,7 +12,7 @@ class ItemCollection:
         self.items = items
 
     def filter_by_category(self, category: str) -> list[FoodItem]:
-        pass
+        return [item for item in self.items if item.category == category]
 
 class Customer:
     def __init__(self, name: str):
@@ -26,5 +26,5 @@ class Transaction:
         self.total_cost = self.compute_total_cost()
 
     def compute_total_cost(self) -> float:
-        pass
+        return sum(item.price for item in self.items)
 
